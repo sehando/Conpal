@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>OPIc 준비 노트</title>
+<style>
+:root{--bg:#F3F5F7;--paper:#fff;--ink:#111827;--muted:#4B5563;--line:#D7DCE2;--blue:#1D4ED8;--blue-t:#E6EDFD;--org:#C2410C;--org-t:#FDEEE6}
+@media (prefers-color-scheme:dark){:root{--bg:#0F141B;--paper:#18202B;--ink:#E8ECF1;--muted:#A3ADBA;--line:#2B3644;--blue:#8DB0FF;--blue-t:#1B2A47;--org:#FF9A66;--org-t:#3A2418}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+header{padding:8px 0 16px;border-bottom:2px solid var(--ink);margin-bottom:16px}
+.k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--blue)}
+h1{font-size:26px;margin:4px 0 6px;line-height:1.25}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:flex;align-items:center}
+section{scroll-margin-top:68px;margin-top:28px}
+h2{font-size:20px;margin:0 0 4px;line-height:1.35}
+h3{font-size:16px;margin:0}
+.lead{color:var(--muted);margin:0 0 12px;font-size:15px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.card.hot{border:2px solid var(--org)}
+.card.blue{background:var(--blue-t);border:2px solid var(--blue)}
+.card.dash{border-style:dashed}
+.lab{font:600 12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.flow{list-style:none;margin:0;padding:0;position:relative}
+.flow li{position:relative;padding-left:22px}
+.flow li::before{content:"";position:absolute;left:7px;top:0;bottom:-10px;border-left:2px solid var(--line)}
+.flow li:last-child::before{bottom:50%}
+.flow li::after{content:"";position:absolute;left:2px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--muted)}
+.flow li.acc::after{border-color:var(--blue);background:var(--blue)}
+.wk{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;align-items:start}
+.wk .n{font:700 15px ui-monospace,Menlo,monospace;color:var(--muted)}
+.wk.hot .n{color:var(--org)}
+.bad{color:var(--muted);font-size:14px}
+.good{font-size:15px}
+.good b{color:var(--blue)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--org-t);color:var(--org);margin-left:4px;vertical-align:1px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:2px}
+ol.steps{margin:8px 0 0;padding-left:20px}
+.sig{font:13px ui-monospace,Menlo,monospace;color:var(--muted);margin:4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td:first-child{color:var(--muted);white-space:nowrap;width:1%;padding-right:12px}
+tr:last-child td{border-bottom:none}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--muted)}
+details[open] summary::after{content:"－"}
+details .in{padding:0 16px 12px}
+ul.chunks{margin:0;padding-left:20px}
+ul.chunks li{margin:6px 0}
+.bar{display:flex;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.bar div{display:flex;flex-direction:column;justify-content:center;padding:0 8px;font-size:12px;line-height:1.3;background:var(--paper);border-right:1px solid var(--line)}
+.bar div:last-child{border-right:none}
+.bar div b{font-size:20px}
+.bar .m{background:var(--blue);color:#fff}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px;cursor:pointer}
+.chk label:last-of-type{border-bottom:none}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.reset{margin-top:8px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
+.note{font-size:13px;color:var(--muted)}
+a{color:var(--blue)}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="k">OPIc SPEAKING PREP</div>
+<h1>OPIc 준비 노트</h1>
+<p class="sub">시험 흐름 · 약점 · 답변 틀 · 표현 · 4주 계획</p>
+<div class="chips"><span class="chip">목표 IH</span><span class="chip">난이도 5단계</span><span class="chip">준비 4주</span><span class="chip" style="color:var(--muted)">가정값</span></div>
+</header>
+
+<nav aria-label="바로가기">
+<a href="#flow">흐름</a><a href="#weak">약점</a><a href="#frames">답변 틀</a><a href="#phrases">표현</a><a href="#plan">계획</a><a href="#check">체크</a>
+</nav>
+
+<section id="tense" class="card hot" style="margin-top:20px">
+<div class="lab" style="color:var(--org)">가장 중요한 한 가지</div>
+<h2 style="margin-top:4px">과거 이야기는 끝까지 과거형</h2>
+<p class="bad" style="margin:8px 0 2px">We eat meat together and stay one night…</p>
+<p class="good" style="margin:0">We <b>had</b> a barbecue and <b>stayed</b> overnight.</p>
+<p class="note" style="margin:8px 0 0">첫 문장에서 시제를 정하고 마지막 문장까지 유지.</p>
+</section>
+
+<section id="flow">
+<h2>1. 시험 흐름</h2>
+<p class="lead">15문항 중 6문항은 내가 고른 서베이 주제. 40분, 문항당 약 2분.</p>
+<ol class="flow">
+<li><div class="card"><div class="lab">시험 전</div><h3>서베이 + 난이도 선택</h3><div class="note">12개 이상 선택, 자가 평가 1~6단계</div></div></li>
+<li><div class="card"><div class="lab">Q1</div><h3>자기소개</h3><div class="note">약 1분</div></div></li>
+<li class="acc"><div class="card blue"><div class="lab" style="color:var(--blue)">Q2–4</div><h3>서베이 콤보 ①</h3><div class="note">묘사 → 루틴 → 경험</div></div></li>
+<li class="acc"><div class="card blue"><div class="lab" style="color:var(--blue)">Q5–7</div><h3>서베이 콤보 ②</h3><div class="note">다른 주제로 같은 3단</div></div></li>
+<li><div class="card dash"><div class="lab">중간</div><h3>난이도 재조정</h3><div class="note">쉽게 · 같게 · 어렵게 중 다시 선택</div></div></li>
+<li><div class="card"><div class="lab">Q8–10</div><h3>돌발 콤보</h3><div class="note">서베이에서 고르지 않은 주제 (식당·인터넷·휴대폰 등)</div></div></li>
+<li><div class="card"><div class="lab">Q11–13</div><h3>롤플레이</h3><div class="note">정보 요청 → 문제 해결 → 관련 경험</div></div></li>
+<li><div class="card"><div class="lab">Q14–15</div><h3>고난도</h3><div class="note">비교·변화, 사회 이슈</div></div></li>
+</ol>
+<details><summary>서베이 선택 요령</summary><div class="in">
+<p style="margin:0 0 8px">같은 경험이 여러 주제에 재사용되도록 고르기. 주제 하나로 여러 질문 대응.</p>
+<table>
+<tr><td>직업</td><td>일하는 중</td></tr>
+<tr><td>거주</td><td>가족과 함께 아파트 거주</td></tr>
+<tr><td>여가</td><td>공원 가기, 영화 보기, 음악 감상</td></tr>
+<tr><td>운동</td><td>자전거, 걷기·하이킹</td></tr>
+<tr><td>휴가</td><td>국내 여행, 해외 여행</td></tr>
+</table>
+<p class="note" style="margin:8px 0 0">난이도 5 기준 일반적 구성, 회차마다 순서 다를 수 있음.</p>
+</div></details>
+</section>
+
+<section id="weak">
+<h2>2. 내 약점 7가지</h2>
+<p class="lead">1·2번이 IH를 가름. 어휘보다 시제를 끝까지 유지하는 힘.</p>
+<div class="card hot wk hot"><span class="n">1</span><div><h3>과거 이야기 중 현재형 복귀 <span class="tag">3회 연속</span></h3><p class="bad" style="margin:4px 0 0">We eat meat… / most people loves that</p><p class="good" style="margin:0">We <b>had</b> a barbecue… / Most people <b>loved</b> it</p></div></div>
+<div class="card hot wk hot"><span class="n">2</span><div><h3>시제와 시간 부사 불일치</h3><p class="bad" style="margin:4px 0 0">Recently I will replace… / I am not going recently</p><p class="good" style="margin:0">Recently I <b>replaced</b>… / I <b>haven't been going</b> recently</p></div></div>
+<div class="card wk"><span class="n">3</span><div><h3>조동사 의미 혼동</h3><p class="bad" style="margin:4px 0 0">so I don't have to continue</p><p class="good" style="margin:0">so I <b>couldn't</b> continue</p></div></div>
+<div class="card wk"><span class="n">4</span><div><h3>전치사 누락·오류</h3><p class="bad" style="margin:4px 0 0">wait the call / communicate to / curious of</p><p class="good" style="margin:0">wait <b>for</b> / communicate <b>with</b> / curious <b>about</b></p></div></div>
+<div class="card wk"><span class="n">5</span><div><h3>감정 형용사 -ing/-ed</h3><p class="bad" style="margin:4px 0 0">a frustrated experience to me</p><p class="good" style="margin:0">a <b>frustrating</b> experience <b>for</b> me</p></div></div>
+<div class="card wk"><span class="n">6</span><div><h3>수 일치</h3><p class="bad" style="margin:4px 0 0">Every features are…</p><p class="good" style="margin:0">Every feature <b>is</b>…</p></div></div>
+<div class="card wk"><span class="n">7</span><div><h3>직역·명사 나열</h3><p class="bad" style="margin:4px 0 0">arrange the reschedule / information acquisition</p><p class="good" style="margin:0"><b>reschedule</b> / <b>getting</b> information</p></div></div>
+<p class="note">말하기 습관: 어려운 단어로 시작했다가 문장이 끊김 → 쉬운 동사(get, check, find, use)로 먼저 끝까지.</p>
+</section>
+
+<section id="frames">
+<h2>3. 유형별 답변 틀</h2>
+<p class="lead">모든 질문은 5가지 틀. 4단계, 1~2분.</p>
+<details open><summary>묘사 <span class="pill">현재</span></summary><div class="in"><p class="sig">Describe… / What is it like?</p><ol class="steps"><li>한 줄 요약</li><li>위치·모양</li><li>특징 2가지</li><li>내 느낌</li></ol></div></details>
+<details><summary>루틴·습관 <span class="pill">현재</span></summary><div class="in"><p class="sig">usually / typical</p><ol class="steps"><li>언제·누구와</li><li>먼저 하는 일</li><li>그다음</li><li>마무리·느낌</li></ol></div></details>
+<details style="border:2px solid var(--org)"><summary>과거 경험 <span class="tag">과거 끝까지</span></summary><div class="in"><p class="sig">the last time / memorable / unexpected</p><ol class="steps"><li>언제·어디·누구</li><li>무슨 일</li><li>문제·반전·해결</li><li>왜 기억에 남나</li></ol></div></details>
+<details><summary>비교·변화 <span class="pill">과거→현재</span></summary><div class="in"><p class="sig">How has it changed? / different from</p><ol class="steps"><li>예전 모습</li><li>지금 모습</li><li>가장 큰 차이</li><li>이유·내 생각</li></ol></div></details>
+<details><summary>롤플레이 <span class="pill">현재·미래</span></summary><div class="in"><p class="sig">act it out / call and ask</p><ol class="steps"><li>인사·용건</li><li>질문 3~4개 (First / Also / Lastly)</li><li>요청·대안</li><li>감사 인사</li></ol><p class="note" style="margin:8px 0 0">Q11–13 세트: 정보 요청 → 문제 해결 → 비슷한 문제를 겪은 실제 경험.</p></div></details>
+</section>
+
+<section id="phrases">
+<h2>4. 표현</h2>
+<p class="lead">막힐 때 꺼내 쓰는 문장과 덩어리.</p>
+<div class="card"><h3 style="margin-bottom:6px">만능 문장</h3>
+<table>
+<tr><td>시작</td><td>Well, let me think… When it comes to ~,</td></tr>
+<tr><td>경험 시작</td><td>The last time I ~ was about two weeks ago.</td></tr>
+<tr><td>연결</td><td>First of all, / On top of that, / After that,</td></tr>
+<tr><td>이유</td><td>The main reason is that ~ / That's why ~</td></tr>
+<tr><td>막힐 때</td><td>How can I put it… / What I mean is ~</td></tr>
+<tr><td>마무리</td><td>Overall, it was a simple but really nice day.</td></tr>
+<tr><td>전화</td><td>I'm calling because ~ / Could you please ~?</td></tr>
+</table></div>
+<div class="card"><h3 style="margin-bottom:6px">덩어리로 외울 것</h3>
+<ul class="chunks">
+<li>wait <b>for</b> · communicate <b>with</b> · graduate <b>from</b> · curious <b>about</b></li>
+<li>a <b>frustrating</b> experience (상황) / I was <b>frustrated</b> (나)</li>
+<li>I <b>couldn't</b> continue (할 수 없었다) ≠ I don't have to (필요 없다)</li>
+<li>I <b>haven't been</b> -ing recently / Recently I <b>did</b> ~</li>
+<li>a two-<b>hour</b> drive (hour 단수)</li>
+</ul></div>
+<details><summary>매번 쓰는 일상 동사·구</summary><div class="in"><table>
+<tr><td>grab</td><td>We grabbed some coffee.</td></tr>
+<tr><td>head back</td><td>We headed back home before it got dark.</td></tr>
+<tr><td>stop by</td><td>I stopped by a cafe on the way.</td></tr>
+<tr><td>catch up on</td><td>We caught up on each other's lives.</td></tr>
+<tr><td>recharge</td><td>It's the perfect place to recharge.</td></tr>
+<tr><td>get around</td><td>It's easy to get around by subway.</td></tr>
+<tr><td>hit the road</td><td>Once everything was ready, we hit the road.</td></tr>
+<tr><td>take it easy</td><td>We didn't do much. We just took it easy.</td></tr>
+<tr><td>meet halfway</td><td>We live far apart, so we met halfway.</td></tr>
+<tr><td>end up -ing</td><td>We ended up staying for two hours.</td></tr>
+<tr><td>reach out to</td><td>I reached out to an old friend.</td></tr>
+<tr><td>look back on</td><td>I play this song to look back on my day.</td></tr>
+</table></div></details>
+<details><summary>한국 생활 묘사</summary><div class="in"><table>
+<tr><td>베드타운</td><td>a commuter town just outside Seoul</td></tr>
+<tr><td>걸어갈 거리</td><td>within walking distance</td></tr>
+<tr><td>차로 2시간</td><td>a two-hour drive</td></tr>
+<tr><td>단풍 구경</td><td>see the fall foliage</td></tr>
+<tr><td>뒤풀이</td><td>post-hike drinks and a get-together</td></tr>
+<tr><td>쌈 문화</td><td>wrap meat in lettuce (ssam)</td></tr>
+<tr><td>다시 각광</td><td>come back into the spotlight</td></tr>
+<tr><td>생계형 식당</td><td>a mom-and-pop restaurant</td></tr>
+<tr><td>좌식 테이블</td><td>a low table for floor seating</td></tr>
+<tr><td>대체 공휴일</td><td>a substitute holiday</td></tr>
+</table></div></details>
+<details><summary>한 단계 위 어휘 (여유 있을 때)</summary><div class="in"><table>
+<tr><td>hands down</td><td>단연코 — It's hands down my favorite.</td></tr>
+<tr><td>cherished</td><td>소중한 — one of my most cherished memories</td></tr>
+<tr><td>keep company</td><td>곁에 있어 주다 — My son kept me company.</td></tr>
+<tr><td>suit one's palate</td><td>입맛에 맞다 — It really suited my palate.</td></tr>
+<tr><td>a lot on my plate</td><td>할 일이 많다 — I have a lot on my plate.</td></tr>
+<tr><td>from scratch</td><td>처음부터 — I set it up from scratch.</td></tr>
+</table></div></details>
+</section>
+
+<section id="plan">
+<h2>5. 4주 계획</h2>
+<p class="lead">1주차는 시제 교정, 4주차는 실전 모의.</p>
+<div class="card hot"><div class="lab" style="color:var(--org)">WEEK 1</div><h3>시제 습관 교정</h3><div>답변 틀 암기, 과거 경험 답변 4개 녹음</div><div class="note">완료: 과거 이야기 2분간 현재형 0회</div></div>
+<div class="card"><div class="lab" style="color:var(--blue)">WEEK 2</div><h3>서베이 주제 완성</h3><div>서베이 주제 답변을 핵심 표현만 보고 말하기</div><div class="note">완료: 주제별 1분 이상 막힘 없이</div></div>
+<div class="card"><div class="lab" style="color:var(--blue)">WEEK 3</div><h3>돌발·롤플레이</h3><div>처음 보는 주제를 답변 틀로 즉석 답변</div><div class="note">완료: 낯선 주제도 4단계로 1분</div></div>
+<div class="card"><div class="lab" style="color:var(--blue)">WEEK 4</div><h3>실전 모의</h3><div>15문항 40분 모의고사 2회</div><div class="note">완료: 녹음으로 약점 7개 점검</div></div>
+<h3 style="margin-top:18px">매일 30분</h3>
+<div class="bar" role="img" aria-label="30분 중 약점표 5분, 스크립트 15분, 녹음 체크 5분, 새 표현 5분">
+<div style="flex:5"><b>5</b>약점표</div><div class="m" style="flex:15"><b>15</b>답변 2개 말하기·녹음</div><div style="flex:5"><b>5</b>녹음 체크</div><div style="flex:5"><b>5</b>새 표현</div>
+</div>
+<p class="note">녹음 체크는 시제·전치사만. 수업에서 배운 표현은 내 답변 한 곳에 끼워 넣기.</p>
+</section>
+
+<section id="check">
+<h2>6. 체크리스트</h2>
+<p class="lead">체크 상태는 이 기기에만 저장.</p>
+<div class="card chk" data-key="rec"><h3 style="margin-bottom:4px">녹음 셀프 체크</h3>
+<label><input type="checkbox"><span>과거 이야기에서 끝까지 과거형 유지</span></label>
+<label><input type="checkbox"><span>첫 문장에 질문의 핵심 단어 재사용</span></label>
+<label><input type="checkbox"><span>연결어 3개 이상</span></label>
+<label><input type="checkbox"><span>이유 문장 1개 이상 (because / That's why)</span></label>
+<label><input type="checkbox"><span>감정·느낌 문장으로 마무리</span></label>
+<label><input type="checkbox"><span>막힐 때 "How can I put it…"으로 이어감</span></label>
+<label><input type="checkbox"><span>1분 이상, 2분 이내</span></label>
+<button class="reset" type="button">체크 초기화</button>
+</div>
+<div class="card chk" data-key="day"><h3 style="margin-bottom:4px">시험 당일</h3>
+<label><input type="checkbox"><span>신분증 지참</span></label>
+<label><input type="checkbox"><span>서베이는 준비한 주제 위주로</span></label>
+<label><input type="checkbox"><span>질문 유형부터 판단</span></label>
+<label><input type="checkbox"><span>외운 문장이 안 떠오르면 답변 틀로 전환, 내 실제 경험이면 충분</span></label>
+<button class="reset" type="button">체크 초기화</button>
+</div>
+</section>
+
+<footer>2026년 12월 작성 · 전화영어 수업 복습과 답안 준비 자료 기반 · 개인 학습용</footer>
+</main>
+<script>
+document.querySelectorAll('.chk').forEach(function(box){
+  var key='opic-chk-'+box.dataset.key, boxes=box.querySelectorAll('input'), saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',save)});
+  function save(){try{localStorage.setItem(key,JSON.stringify(Array.prototype.map.call(boxes,function(b){return b.checked})))}catch(e){}}
+  box.querySelector('.reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});save()});
+});
+</script>
+</body>
+</html>
