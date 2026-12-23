@@ -33,7 +33,7 @@ function show(d){cur=d;const m=$('main'),q=$('select');ro.disconnect();m.textCon
   r.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#main')a.onclick=e=>{e.preventDefault();show('main')};else{a.target='_blank';a.rel='noopener noreferrer'}});
   m.append(o);ro.observe(o);q.add(new Option((i+1)+'. '+t,i))});scrollTo(0,0)}
 async function go(){lab();msg(T[L].load);const k=Q().get('k');if(!k)return msg(L==='en'?T.en.nokey:T.ko.nokey+' '+T.en.nokey);
- try{const f=await fetch('21a098a9026b.bin');if(!f.ok)throw 0;const e=new Uint8Array(await f.arrayBuffer());let p;
+ try{const f=await fetch('21a098a9026b.bin?v=3b1f4eef4e');if(!f.ok)throw 0;const e=new Uint8Array(await f.arrayBuffer());let p;
   try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:e.slice(0,12)},await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']),e.slice(12))}catch(x){return msg(L==='en'?T.en.bad:T.ko.bad+' '+T.en.bad)}
   D=JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
   for(const n in D.imgs)url[n]=URL.createObjectURL(new Blob([b64(D.imgs[n])],{type:'image/jpeg'}));
