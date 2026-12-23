@@ -8,6 +8,7 @@ header{position:sticky;top:0;z-index:5;background:#1d272c;display:flex;gap:8px;a
 header button,header select{font:inherit;font-size:15px;min-height:40px;padding:6px 16px;border:1px solid #56646b;border-radius:4px;background:transparent;color:#f3f5f4;cursor:pointer}
 header button[aria-pressed=true]{background:#f3f5f4;color:#1d272c;font-weight:700}
 header select{max-width:min(320px,60vw);background:#1d272c}
+header .l{display:flex;gap:8px;margin-left:auto}
 :focus-visible{outline:3px solid #d9601a;outline-offset:2px}
 main{max-width:1500px;margin:0 auto;padding:16px}
 .s{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin:0 0 16px;background:#f3f5f4;scroll-margin-top:72px}
@@ -16,26 +17,31 @@ main{max-width:1500px;margin:0 auto;padding:16px}
 @media(max-width:600px){main{padding:8px}.s{margin-bottom:8px}}
 @media print{header{display:none}main{padding:0;max-width:none}.s{break-after:page;margin:0}}
 </style></head><body>
-<header hidden><button data-d="brief">요약본</button><button data-d="main">본편</button><select aria-label="쪽 이동"></select></header>
+<header hidden><button data-d="brief">요약본</button><button data-d="main">본편</button><select aria-label="쪽 이동"></select><span class="l"><button data-l="ko" lang="ko">한국어</button><button data-l="en" lang="en">English</button></span></header>
 <main hidden></main><p id="msg">불러오는 중</p>
 <script>
 const $=s=>document.querySelector(s),msg=t=>{$('#msg').textContent=t},R='*{margin:0}section{box-sizing:border-box;width:1920px;height:1080px;overflow:hidden}a{color:inherit;text-decoration:underline}img,svg{display:block}td{border-bottom:1px solid #dbe0e1;vertical-align:top}table{background:#f9fafa}';
-let D,url={},ro=new ResizeObserver(e=>e.forEach(x=>{x.target.firstChild.style.transform='scale('+x.contentRect.width/1920+')'}));
+const Q=()=>new URLSearchParams(location.hash.slice(1)),T={ko:{brief:'요약본',main:'본편',sel:'쪽 이동',pg:n=>n+'쪽 ',load:'불러오는 중',nokey:'이 자료는 전달받은 전체 링크로만 열 수 있습니다. 링크가 끝까지 복사되었는지 확인해 주세요.',bad:'링크가 올바르지 않습니다. 링크가 끝까지 복사되었는지 확인해 주세요.',fail:'자료를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'},
+en:{brief:'Summary',main:'Full report',sel:'Go to page',pg:n=>'Page '+n+', ',load:'Loading',nokey:'This material opens only with the full link you were given. Check that the whole link was copied.',bad:'This link is not valid. Check that the whole link was copied.',fail:'The material could not be loaded. Refresh the page in a moment.'}};
+let L=Q().get('lang')==='en'?'en':'ko',cur='brief',D,url={},ro=new ResizeObserver(e=>e.forEach(x=>{x.target.firstChild.style.transform='scale('+x.contentRect.width/1920+')'}));
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-function show(d){const m=$('main'),q=$('select');ro.disconnect();m.textContent='';q.textContent='';
- document.querySelectorAll('header button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
- D[d].slides.forEach(([t,h],i)=>{const o=document.createElement('article'),w=document.createElement('div');o.className='s';o.setAttribute('aria-label',(i+1)+'쪽 '+t);o.append(w);
+const lab=()=>{document.documentElement.lang=L;document.querySelectorAll('[data-d]').forEach(b=>b.textContent=T[L][b.dataset.d]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('select').setAttribute('aria-label',T[L].sel)};
+function show(d){cur=d;const m=$('main'),q=$('select');ro.disconnect();m.textContent='';q.textContent='';
+ document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+ (L==='en'?D[d].en:D[d].slides).forEach(([t,h],i)=>{const o=document.createElement('article'),w=document.createElement('div');o.className='s';o.setAttribute('aria-label',T[L].pg(i+1)+t);o.append(w);
   const r=w.attachShadow({mode:'open'});r.innerHTML='<style>'+R+D[d].css+'</style><div class="w" style="counter-reset:pg '+i+'">'+h.replace(/\{\{(.+?)\}\}/g,(_,n)=>url[n])+'</div>';
   r.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#main')a.onclick=e=>{e.preventDefault();show('main')};else{a.target='_blank';a.rel='noopener noreferrer'}});
   m.append(o);ro.observe(o);q.add(new Option((i+1)+'. '+t,i))});scrollTo(0,0)}
-async function go(){const k=new URLSearchParams(location.hash.slice(1)).get('k');if(!k)return msg('이 자료는 전달받은 전체 링크로만 열 수 있습니다. 링크가 끝까지 복사되었는지 확인해 주세요.');
+async function go(){lab();msg(T[L].load);const k=Q().get('k');if(!k)return msg(L==='en'?T.en.nokey:T.ko.nokey+' '+T.en.nokey);
  try{const f=await fetch('21a098a9026b.bin');if(!f.ok)throw 0;const e=new Uint8Array(await f.arrayBuffer());let p;
-  try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:e.slice(0,12)},await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']),e.slice(12))}catch(x){return msg('링크가 올바르지 않습니다. 링크가 끝까지 복사되었는지 확인해 주세요.')}
+  try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:e.slice(0,12)},await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']),e.slice(12))}catch(x){return msg(L==='en'?T.en.bad:T.ko.bad+' '+T.en.bad)}
   D=JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
   for(const n in D.imgs)url[n]=URL.createObjectURL(new Blob([b64(D.imgs[n])],{type:'image/jpeg'}));
   document.title=D.title;$('#msg').hidden=true;$('header').hidden=$('main').hidden=false;show('brief')}
- catch(x){msg('자료를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.')}}
-document.querySelectorAll('header button').forEach(b=>b.onclick=()=>show(b.dataset.d));
+ catch(x){msg(T[L].fail)}}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>show(b.dataset.d));
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l===L)return;const n=[...$('main').children].findIndex(o=>o.getBoundingClientRect().bottom>innerHeight*.4);L=b.dataset.l;lab();show(cur);if(n>0)$('main').children[n].scrollIntoView();
+ const q=Q();history.replaceState(null,'','#k='+q.get('k')+(L==='en'?'&lang=en':''))});
 $('select').onchange=e=>$('main').children[e.target.value].scrollIntoView({behavior:'smooth'});
 onhashchange=()=>location.reload();go();
 </script></body></html>
